@@ -50,10 +50,26 @@ The board enforces this: a checkbox that reads as a human decision, a waiting pe
 - `## Sources` — every external input, each with a locator. A source you cannot link must be **digested** here: enough of what it actually said that a reader never needs the original. Characterising it ("most of it we already do") records nothing.
 - `## Problem / Context` — what is wrong or needed in the code today. This is where file:line grounding belongs. It is evidence for the Why, not a replacement for it.
 - `## Findings` — what the session learned that is not a build step: what surprised you, what turned out false. Nothing else has room for it, so whatever you leave out is lost when the session ends.
-- `## Decisions` — the options weighed, the one taken, and why each other was rejected, with the evidence that settled it. An unrecorded rejection gets re-proposed in six months.
+- `## Decisions` — the options weighed, the one taken, and why each other was rejected, with the evidence that settled it. An unrecorded rejection gets re-proposed in six months. **You do not type this section; you pass `decisions` and the board writes it.** See the next section.
 - `## Build order` — an ordered checklist. Drift derives completion from it.
 - `## Acceptance` — prose bullets. A test, a command, an observable outcome.
 - `## Out of scope` — optional, but it is where a closed duplicate's unique intent survives.
+
+## Decisions are passed as data
+
+Every decision the work hangs on goes in `decisions`, one entry each: `{ id, decision, chose, rejected, decidedBy }`. The board writes the `## Decisions` section from the list. A decision listed there cannot be missing from the body, and a substantial spec submitted without the list is not created.
+
+- `id` is the decision's number in your own list: `D1`, `D2`, and so on. Number them before you write, and keep the numbers.
+- `chose` says what was chosen **in full**: every name, number, default and edge that was agreed. "Four start selected: security, tests, docs, performance" is a decision; "some start selected" is a pointer to a conversation that is gone.
+- `rejected` is each option turned down, with why.
+- `decidedBy` is `person` when the person you work for decided it, and `author` when you decided it yourself. Your own decisions are listed too: a choice you made from the code is still a choice someone may want back.
+- `decisions: []` says nothing was decided. That is right for a mechanical change and rarely right for anything that came out of a conversation.
+
+If the work came from a list of decisions (an interview, a play-back, a thread), go down that list one item at a time when you fill `decisions`, and afterwards read the spec back and check each item is there. Something ruled out is a decision too, not only an Out of scope line.
+
+**In a tree, the parent carries every decision** and each sub-task carries the ones its builder needs, under the same `id` and written out in full. The board refuses a sub-task that records a decision its parent lacks; add it to the parent first.
+
+**Editing keeps them.** A new `description` that leaves out a recorded decision does not remove it: the board puts it back and tells you which. To add or reword one, pass it in `decisions` on `update_spec` (no `description` needed). To take one out because it was reversed, name it in `removeDecisions` and record what replaced it.
 
 ## Pictures
 
@@ -110,3 +126,4 @@ Editing is held to the same style. An edit that deletes the Why, the Summary or 
 - **Updating a spec replaces the whole description.** Retyping someone else's body to change one clause risks corrupting the record you are trying to protect. Prefer a targeted edit, and where you must retype, keep the original text to hand.
 - **A description edit marks a `todo` spec as started.** Reset the status afterwards if that was not what you meant. Passing no description (adding `touches`, retitling) does not trip it.
 - **Only verified assumptions render in the body.** Put what you stopped believing in `## Findings`, or it disappears.
+- **A warning is a gap.** A spec created with `structureWarnings` (no Findings, no acceptance) exists, but the board has told you what it lacks. Fix it with `update_spec` or tell the person you are leaving it and why.

@@ -29,3 +29,5 @@ Rules when working here:
    from the merged closing PR.
 5. Research the code before `create_spec`: it requires load-bearing claims
    with real locators (file:line, a URL, a measurement).
+   Pass every decision behind the spec as `decisions`; the board writes them
+   into the body, and a sub-task cannot carry one its parent lacks.
