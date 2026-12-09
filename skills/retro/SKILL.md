@@ -1,29 +1,9 @@
 ---
 name: retro
 description: 'Close the loop after a blitz: look at what my loops found, what was built from it, what merged and what it cost, then ask me what was worth it and what was not, and turn my answers into where the loops look next. Use after a blitz has landed, when I ask how the last round went, what was worth it, which loops are earning their keep, or say a loop is too noisy, too quiet or looking in the wrong place.'
-allowed-tools:
-  - mcp__tekk__get_workspace_overview
-  - mcp__plugin_tekk_tekk__get_workspace_overview
-  - mcp__tekk__list_sessions
-  - mcp__plugin_tekk_tekk__list_sessions
-  - mcp__tekk__fleet_status
-  - mcp__plugin_tekk_tekk__fleet_status
-  - mcp__tekk__list_specs
-  - mcp__plugin_tekk_tekk__list_specs
-  - mcp__tekk__get_spec
-  - mcp__plugin_tekk_tekk__get_spec
-  - mcp__tekk__list_proposals
-  - mcp__plugin_tekk_tekk__list_proposals
-  - mcp__tekk__list_runs
-  - mcp__plugin_tekk_tekk__list_runs
-  - mcp__tekk__get_run
-  - mcp__plugin_tekk_tekk__get_run
-  - mcp__tekk__spend_report
-  - mcp__plugin_tekk_tekk__spend_report
-  - mcp__tekk__get_steering_brief
-  - mcp__plugin_tekk_tekk__get_steering_brief
-  - mcp__tekk__list_steered
-  - mcp__plugin_tekk_tekk__list_steered
+license: MIT
+compatibility: Needs a Tekk account and the Tekk MCP server (https://app.tekk.coach/api/mcp).
+allowed-tools: mcp__tekk__get_workspace_overview mcp__plugin_tekk_tekk__get_workspace_overview mcp__tekk__list_sessions mcp__plugin_tekk_tekk__list_sessions mcp__tekk__fleet_status mcp__plugin_tekk_tekk__fleet_status mcp__tekk__list_specs mcp__plugin_tekk_tekk__list_specs mcp__tekk__get_spec mcp__plugin_tekk_tekk__get_spec mcp__tekk__list_proposals mcp__plugin_tekk_tekk__list_proposals mcp__tekk__list_runs mcp__plugin_tekk_tekk__list_runs mcp__tekk__get_run mcp__plugin_tekk_tekk__get_run mcp__tekk__spend_report mcp__plugin_tekk_tekk__spend_report mcp__tekk__get_steering_brief mcp__plugin_tekk_tekk__get_steering_brief mcp__tekk__list_steered mcp__plugin_tekk_tekk__list_steered
 ---
 
 Retro — the last step of the cycle. My loops found things, I swept them, a blitz built them. Now find out what that was worth, ask me what I think, and turn my answers into where the loops look next. Without this step the loops only ever hear my verdict from BEFORE anything was built, when I was guessing.

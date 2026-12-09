@@ -1,29 +1,9 @@
 ---
 name: steer-loops
 description: 'Run the loops rather than watch them: see what is on and what it costs, fire one now or schedule a group, work the pitch queue, and set cadence and autonomy. Use when the user asks why a loop has not run, wants one to run more or less often, wants to turn one on or off, asks what the loops are costing, or has pitches waiting on a decision. Aiming loops at a topic is grill-to-steer; this is the operational half.'
-allowed-tools:
-  - mcp__tekk__list_loops
-  - mcp__plugin_tekk_tekk__list_loops
-  - mcp__tekk__list_runs
-  - mcp__plugin_tekk_tekk__list_runs
-  - mcp__tekk__get_run
-  - mcp__plugin_tekk_tekk__get_run
-  - mcp__tekk__list_pitches
-  - mcp__plugin_tekk_tekk__list_pitches
-  - mcp__tekk__decline_pitch
-  - mcp__plugin_tekk_tekk__decline_pitch
-  - mcp__tekk__veto_pitch
-  - mcp__plugin_tekk_tekk__veto_pitch
-  - mcp__tekk__spend_report
-  - mcp__plugin_tekk_tekk__spend_report
-  - mcp__tekk__list_spend
-  - mcp__plugin_tekk_tekk__list_spend
-  - mcp__tekk__configure_loop
-  - mcp__plugin_tekk_tekk__configure_loop
-  - mcp__tekk__configure_workspace_loops
-  - mcp__plugin_tekk_tekk__configure_workspace_loops
-  - mcp__tekk__set_loop
-  - mcp__plugin_tekk_tekk__set_loop
+license: MIT
+compatibility: Needs a Tekk account and the Tekk MCP server (https://app.tekk.coach/api/mcp).
+allowed-tools: mcp__tekk__list_loops mcp__plugin_tekk_tekk__list_loops mcp__tekk__list_runs mcp__plugin_tekk_tekk__list_runs mcp__tekk__get_run mcp__plugin_tekk_tekk__get_run mcp__tekk__list_pitches mcp__plugin_tekk_tekk__list_pitches mcp__tekk__decline_pitch mcp__plugin_tekk_tekk__decline_pitch mcp__tekk__veto_pitch mcp__plugin_tekk_tekk__veto_pitch mcp__tekk__spend_report mcp__plugin_tekk_tekk__spend_report mcp__tekk__list_spend mcp__plugin_tekk_tekk__list_spend mcp__tekk__configure_loop mcp__plugin_tekk_tekk__configure_loop mcp__tekk__configure_workspace_loops mcp__plugin_tekk_tekk__configure_workspace_loops mcp__tekk__set_loop mcp__plugin_tekk_tekk__set_loop
 ---
 
 Steer the loops — they are configurable, not just observable. Everything the loops settings screen does is here, and an answer to "why hasn't it run?" is three calls away.

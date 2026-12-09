@@ -1,19 +1,9 @@
 ---
 name: grill-to-steer
 description: 'Interview me about my product, then point my autonomous loops at what I actually care about: read where my loops stand, propose what is worth digging into, grill me in rounds, and hand the loops assignments of my own for their next runs. Use when I want to aim or steer my loops, ask what my loops should be looking at, say I am about to ship or launch MY PRODUCT (not a coding session, deploy or dev server), or ask to be grilled about my product.'
-allowed-tools:
-  - mcp__tekk__get_steering_brief
-  - mcp__plugin_tekk_tekk__get_steering_brief
-  - mcp__tekk__list_loop_matrix
-  - mcp__plugin_tekk_tekk__list_loop_matrix
-  - mcp__tekk__steer_loop
-  - mcp__plugin_tekk_tekk__steer_loop
-  - mcp__tekk__configure_loop
-  - mcp__plugin_tekk_tekk__configure_loop
-  - mcp__tekk__set_loop
-  - mcp__plugin_tekk_tekk__set_loop
-  - mcp__tekk__cancel_steered
-  - mcp__plugin_tekk_tekk__cancel_steered
+license: MIT
+compatibility: Needs a Tekk account and the Tekk MCP server (https://app.tekk.coach/api/mcp).
+allowed-tools: mcp__tekk__get_steering_brief mcp__plugin_tekk_tekk__get_steering_brief mcp__tekk__list_loop_matrix mcp__plugin_tekk_tekk__list_loop_matrix mcp__tekk__steer_loop mcp__plugin_tekk_tekk__steer_loop mcp__tekk__configure_loop mcp__plugin_tekk_tekk__configure_loop mcp__tekk__set_loop mcp__plugin_tekk_tekk__set_loop mcp__tekk__cancel_steered mcp__plugin_tekk_tekk__cancel_steered
 ---
 
 Grill me, then steer my loops. My loops audit my code on their own: each one is pitched when its part of the code changes or its schedule comes round, and runs with an assignment Tekk writes for it, an area, why it matters and what to test. Tekk picks those areas from what changed; it does not know where I am going or what I am afraid of. That is what this fixes. Read where I stand FIRST, check it with me, then interview me, then turn what I tell you into assignments.

@@ -1,21 +1,9 @@
 ---
 name: grill-to-spec
 description: 'Turn an idea into a spec that is ready to build: read the board and the code first, grill me in rounds until no decision is left open, play the result back, and only then write the spec, or a parent with sub-tasks, under the same rules as write-spec. Use when I have an idea, a feature or a problem but not yet a plan, say "grill me" about something I want built, or want a spec and the decisions behind it are still open.'
-allowed-tools:
-  - mcp__tekk__get_workspace_overview
-  - mcp__plugin_tekk_tekk__get_workspace_overview
-  - mcp__tekk__list_specs
-  - mcp__plugin_tekk_tekk__list_specs
-  - mcp__tekk__get_spec
-  - mcp__plugin_tekk_tekk__get_spec
-  - mcp__tekk__list_epics
-  - mcp__plugin_tekk_tekk__list_epics
-  - mcp__tekk__create_spec
-  - mcp__plugin_tekk_tekk__create_spec
-  - mcp__tekk__update_spec
-  - mcp__plugin_tekk_tekk__update_spec
-  - mcp__tekk__add_dependency
-  - mcp__plugin_tekk_tekk__add_dependency
+license: MIT
+compatibility: Needs a Tekk account and the Tekk MCP server (https://app.tekk.coach/api/mcp).
+allowed-tools: mcp__tekk__get_workspace_overview mcp__plugin_tekk_tekk__get_workspace_overview mcp__tekk__list_specs mcp__plugin_tekk_tekk__list_specs mcp__tekk__get_spec mcp__plugin_tekk_tekk__get_spec mcp__tekk__list_epics mcp__plugin_tekk_tekk__list_epics mcp__tekk__create_spec mcp__plugin_tekk_tekk__create_spec mcp__tekk__update_spec mcp__plugin_tekk_tekk__update_spec mcp__tekk__add_dependency mcp__plugin_tekk_tekk__add_dependency
 ---
 
 Grill me about something I want built, then write it down as a spec my coding agent can build without a meeting.

@@ -4,15 +4,45 @@
     "name": "Tekk",
     "url": "https://tekk.coach"
   },
+  "description": "Tekk: the AI software factory for small teams.",
   "metadata": {
-    "description": "Drive your Tekk board from your coding agent."
+    "description": "Run your AI software factory from your coding agent: specs, loop findings, board triage and night builds.",
+    "version": "1.7.0"
   },
   "plugins": [
     {
       "name": "tekk",
       "source": "./",
-      "description": "Drive your Tekk board from your coding agent: sweep the proposal inbox, blitz specs into parallel sessions, triage the board against git, get grilled about an idea until it is a spec ready to build, write specs that can actually close, get grilled about your product so your loops audit what you care about, steer the loops themselves — what is on, what it costs, and when it runs — run a retro on what each round was worth so the loops learn from it, and run a night shift that triages the board, builds the top specs as pull requests in cloud sessions while you sleep, and leaves a morning report. Bundles the Tekk MCP server.",
-      "version": "1.6.0"
+      "description": "Eleven skills that run Tekk's AI software factory from inside Claude Code, Codex, Cursor or any agent that supports Agent Skills. Grill an idea into a spec your agent can finish, work the findings your loops filed overnight, reconcile the board with git, and launch parallel coding sessions that open pull requests while you sleep. You merge, and the loops learn from what you decided. Bundles the Tekk MCP server.",
+      "version": "1.7.0",
+      "author": {
+        "name": "Tekk",
+        "url": "https://tekk.coach"
+      },
+      "homepage": "https://tekk.coach",
+      "repository": "https://github.com/guccikudo92615/tekk-skills",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "ai-software-factory",
+        "software-factory",
+        "coding-agents",
+        "spec-driven-development",
+        "claude-code",
+        "codex",
+        "cursor",
+        "mcp"
+      ],
+      "tags": [
+        "ai-software-factory",
+        "software-factory",
+        "coding-agents",
+        "spec-driven-development",
+        "claude-code",
+        "codex",
+        "cursor",
+        "mcp"
+      ]
     }
   ]
 }

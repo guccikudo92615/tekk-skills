@@ -1,17 +1,9 @@
 ---
 name: grill-to-loop
 description: 'Interview the user about a problem that keeps happening to them, then build a Tekk loop that watches for it — reading what their loops already cover first, so an existing loop gets steered rather than duplicated. Use when someone wants to build or create a loop, wants Tekk to "watch for" or "keep an eye on" something, or describes a recurring problem they are tired of finding by hand.'
-allowed-tools:
-  - mcp__tekk__list_loops
-  - mcp__plugin_tekk_tekk__list_loops
-  - mcp__tekk__get_loop
-  - mcp__plugin_tekk_tekk__get_loop
-  - mcp__tekk__create_loop
-  - mcp__plugin_tekk_tekk__create_loop
-  - mcp__tekk__configure_loop
-  - mcp__plugin_tekk_tekk__configure_loop
-  - mcp__tekk__run_loop
-  - mcp__plugin_tekk_tekk__run_loop
+license: MIT
+compatibility: Needs a Tekk account and the Tekk MCP server (https://app.tekk.coach/api/mcp).
+allowed-tools: mcp__tekk__list_loops mcp__plugin_tekk_tekk__list_loops mcp__tekk__get_loop mcp__plugin_tekk_tekk__get_loop mcp__tekk__create_loop mcp__plugin_tekk_tekk__create_loop mcp__tekk__configure_loop mcp__plugin_tekk_tekk__configure_loop mcp__tekk__run_loop mcp__plugin_tekk_tekk__run_loop
 ---
 
 Build me a loop. Something keeps happening to this team and nobody is watching for it — interview me about it, then write the loop and put it in my library.

@@ -1,13 +1,9 @@
 ---
 name: ideate-loops
 description: 'Work out which loops are worth building for this project: read what is connected and what the existing loops already cover, ask what keeps hurting, and come back with a short ranked list — each one labelled as a new loop, a steer for a loop they already run, or a connection that would unlock it. Use when someone asks what loops they should have, what Tekk could watch for them, what to do with a tool they just connected, or says they do not know where to start.'
-allowed-tools:
-  - mcp__tekk__list_connections
-  - mcp__plugin_tekk_tekk__list_connections
-  - mcp__tekk__list_loops
-  - mcp__plugin_tekk_tekk__list_loops
-  - mcp__tekk__list_loop_ideas
-  - mcp__plugin_tekk_tekk__list_loop_ideas
+license: MIT
+compatibility: Needs a Tekk account and the Tekk MCP server (https://app.tekk.coach/api/mcp).
+allowed-tools: mcp__tekk__list_connections mcp__plugin_tekk_tekk__list_connections mcp__tekk__list_loops mcp__plugin_tekk_tekk__list_loops mcp__tekk__list_loop_ideas mcp__plugin_tekk_tekk__list_loop_ideas
 ---
 
 Work out what Tekk should be watching on this project that it is not watching yet. Do not build anything — end with a short list the user can choose from.

@@ -1,31 +1,9 @@
 ---
 name: night-shift
 description: 'Set up a nightly run that works my Tekk board while I sleep: triage the board, build the most important specs as pull requests in cloud coding sessions, watch them, and leave a morning report of what is ready to merge. Run it once to set up the schedule and choose the lineup (which loops and epics go first, sized into one-session specs and multi-session trees); the schedule then fires it every night with nobody watching. Run it again to change the lineup. Use when I want work done "every night", "while I sleep", "overnight", or to "wake up to PRs".'
-allowed-tools:
-  - mcp__tekk__get_workspace_overview
-  - mcp__plugin_tekk_tekk__get_workspace_overview
-  - mcp__tekk__fleet_status
-  - mcp__plugin_tekk_tekk__fleet_status
-  - mcp__tekk__list_sessions
-  - mcp__plugin_tekk_tekk__list_sessions
-  - mcp__tekk__list_specs
-  - mcp__plugin_tekk_tekk__list_specs
-  - mcp__tekk__get_spec
-  - mcp__plugin_tekk_tekk__get_spec
-  - mcp__tekk__list_epics
-  - mcp__plugin_tekk_tekk__list_epics
-  - mcp__tekk__list_proposals
-  - mcp__plugin_tekk_tekk__list_proposals
-  - mcp__tekk__plan_batch
-  - mcp__plugin_tekk_tekk__plan_batch
-  - mcp__tekk__start_session
-  - mcp__plugin_tekk_tekk__start_session
-  - mcp__tekk__update_session
-  - mcp__plugin_tekk_tekk__update_session
-  - mcp__tekk__update_spec
-  - mcp__plugin_tekk_tekk__update_spec
-  - mcp__tekk__update_spec_status
-  - mcp__plugin_tekk_tekk__update_spec_status
+license: MIT
+compatibility: Needs a Tekk account and the Tekk MCP server (https://app.tekk.coach/api/mcp).
+allowed-tools: mcp__tekk__get_workspace_overview mcp__plugin_tekk_tekk__get_workspace_overview mcp__tekk__fleet_status mcp__plugin_tekk_tekk__fleet_status mcp__tekk__list_sessions mcp__plugin_tekk_tekk__list_sessions mcp__tekk__list_specs mcp__plugin_tekk_tekk__list_specs mcp__tekk__get_spec mcp__plugin_tekk_tekk__get_spec mcp__tekk__list_epics mcp__plugin_tekk_tekk__list_epics mcp__tekk__list_proposals mcp__plugin_tekk_tekk__list_proposals mcp__tekk__plan_batch mcp__plugin_tekk_tekk__plan_batch mcp__tekk__start_session mcp__plugin_tekk_tekk__start_session mcp__tekk__update_session mcp__plugin_tekk_tekk__update_session mcp__tekk__update_spec mcp__plugin_tekk_tekk__update_spec mcp__tekk__update_spec_status mcp__plugin_tekk_tekk__update_spec_status
 ---
 
 Night shift — while I sleep, triage my board, build the specs I lined up as pull requests, watch them, and leave me a morning report. My work is ALREADY planned on the board; you pick from it in the order my lineup says, you do not re-plan it.
