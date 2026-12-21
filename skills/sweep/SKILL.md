@@ -75,7 +75,7 @@ RANK the batch. A finding's own importance score was written about that finding 
 ## 6. Decide — one pass, on my say-so
 Give me a single list, in rank order: accept / revise / reject, with the verdict and one line of reasoning each. The verdict sets the recommendation:
 - act on it → accept, unless its citations moved (step 3), which makes it a revise.
-- act on part → revise, with the failed criteria's reasons as the feedback.
+- act on part → revise, with the failed criteria's reasons as the feedback. A revise you write is accepted the moment it passes the checks, so recommend it only when the rewritten proposal is one you would accept: if no rewrite would make all six pass, it is a reject.
 - not worth it → reject as `too-small`, or `not-now` when it is worth doing later.
 - wrong → reject as `wrong` when the problem does not hold, or `wrong-fix` when the problem is real and the plan is what fails.
 - A proposal that names a concern and never says what to change, so there is nothing in it to build → reject as `too-vague`.
@@ -89,16 +89,16 @@ If I say go:
 - For each revise, write the revision yourself. You already read the code and know what to drop, what to lead with and which lines to cite, so you are the one to rewrite it; do not hand your notes to another model to rewrite. Read the proposal with `get_proposal` (every proposal takes the same revision shape, described on `revise_proposal`; keep its `tasks` unless the revision drops them), then call `revise_proposal` with `feedback` and `revision`: the whole revised proposal, every field, including the ones that did not change.
   - `feedback` is your judgment, recorded as the decision: name each failed criterion and what you changed to make it pass ("dropped step 3, nothing measured shows the need; now leads with the adapter fix").
   - Cite only lines you read on the current default branch. Tekk checks every code and absence citation against a fresh checkout and stores the cited lines as the file has them.
-  - It answers in the same call. A refused revision names each problem and leaves the proposal unchanged; fix them and call again.
+  - It answers in the same call. A refused revision names each problem and leaves the proposal unchanged; fix them and call again. A revision that passes is ACCEPTED in that same call and lands as an accept would (`accepted`, `specId`, `placement`): my go on a revise is my go on what you rewrote, so it does not come back to the inbox for a second decision. One that cannot be accepted as it stands (an action that needs a confirmation or a pick) stays pending, revised, and says why in `notAccepted`.
   - No model runs and no credits are spent. Revising is still capped at three per proposal.
   - First check your own tool list: if `revise_proposal` shows no `revision` parameter, your connection is older than it. Stop and tell me to reconnect. Never send the feedback alone in place of a revision you wrote, because that quietly becomes a paid redraft.
-  - Leave `revision` out only when you have no rewrite in hand. Tekk then redrafts from your feedback on its own model, in the background, and that costs credits.
+  - Leave `revision` out only when you have no rewrite in hand. Tekk then redrafts from your feedback on its own model, in the background, and that costs credits. A redraft is never accepted on its own: nobody has read it yet, so it returns to pending.
 Do NOT call `decide_proposals`, `accept_proposal`, `reject_proposal` or `revise_proposal` before I have said go. Verifying is yours; deciding is mine.
 
 ## After
-A revise you wrote is applied in the call: say which landed and which were refused and why, fixed or not. A revise sent without a `revision` runs in the BACKGROUND: the row goes back to pending with new content in a minute or two. Name those, do not re-read those rows in this pass, and tell me they will be ready for the next sweep.
+A revise you wrote is applied and accepted in the call: say which were accepted and where they landed, which stayed pending and why, and which were refused and why, fixed or not. A revise sent without a `revision` runs in the BACKGROUND: the row goes back to pending with new content in a minute or two. Name those, do not re-read those rows in this pass, and tell me they will be ready for the next sweep.
 Each accepted result says where it went (`placement`). One that became a new spec, a sub-task or a group member has its body written by a queued run, so it is not immediately buildable either; one folded into an existing spec is being amended the same way; a duplicate created nothing new.
-Finish by telling me what is now accepted and where each one landed — which specs grew and which are new — what is being revised, what I rejected with its worth-it line, and which loop notes were stored. If a placement turns out wrong after the fact, `split_out_finding` makes that finding its own spec again (not for one folded into a body).
+Finish by telling me what is now accepted and where each one landed — which specs grew and which are new, revised ones included — what is still being redrafted, what I rejected with its worth-it line, and which loop notes were stored. If a placement turns out wrong after the fact, `split_out_finding` makes that finding its own spec again (not for one folded into a body).
 
 ## Next — offer the blitz
 End with one question: "Blitz the accepted specs now?" `/blitz` is what turns them into running sessions, once their bodies land. If I say yes, run it; if nothing was accepted, say so and skip the question. Never start it without my yes.
