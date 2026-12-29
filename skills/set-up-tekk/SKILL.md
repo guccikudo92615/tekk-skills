@@ -25,11 +25,11 @@ If I asked for something particular, such as changing a goal or being grilled on
 
 ## 2. Know the product
 
-**Documents exist:** start with the main one, follow its links to what matters for goals, and look at the newest decisions. Say back in three or four sentences what the product is, who it is for and where it stands. Ask what is missing or no longer true. Never ask me to explain again what is written there.
+**Documents exist:** start with those tagged Vision, follow the links to what matters for goals, and look at the newest decisions. Say back in three or four sentences what the product is, who it is for and where it stands. Ask what is missing or no longer true. Never ask me to explain again what is written there.
 
 **No documents:** unless I just did, ask me to tell you everything, in any order, with files or links if I have them. If you can read the product's repository, read it first and ask only for what it can't tell you.
 
-Save what comes in by the rules `list_documents` returns, without asking, and tell me in a line or two what you saved. Ask about a gap or a contradiction only when it would change the goals, and then together with the proposed goals.
+Write what comes in by the rules `list_documents` returns. In a project without documents, show me the structure you propose first and write once I agree; otherwise say where it goes, save it without waiting, and tell me in a line or two what you saved. Ask about a gap or a contradiction only when it would change the goals, and then together with the proposed goals.
 
 ## 3. Propose goals
 
