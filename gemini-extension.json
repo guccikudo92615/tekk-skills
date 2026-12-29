@@ -1,7 +1,7 @@
 {
   "name": "tekk",
-  "version": "1.7.0",
-  "description": "Eleven skills that run Tekk's AI software factory from inside Claude Code, Codex, Cursor or any agent that supports Agent Skills. Grill an idea into a spec your agent can finish, work the findings your loops filed overnight, reconcile the board with git, and launch parallel coding sessions that open pull requests while you sleep. You merge, and the loops learn from what you decided. Bundles the Tekk MCP server.",
+  "version": "1.8.0",
+  "description": "Twelve skills that run Tekk's AI software factory from inside Claude Code, Codex, Cursor or any agent that supports Agent Skills. Agree on what your product should reach next, grill an idea into a spec your agent can finish, work the findings your loops filed overnight, reconcile the board with git, and launch parallel coding sessions that open pull requests while you sleep. You merge, and the loops learn from what you decided. Bundles the Tekk MCP server.",
   "mcpServers": {
     "tekk": {
       "httpUrl": "https://app.tekk.coach/api/mcp"

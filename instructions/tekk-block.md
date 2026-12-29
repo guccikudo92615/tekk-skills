@@ -6,6 +6,7 @@ connected to the **{{workspaceSlug}}** workspace through the `{{mcpServer}}` MCP
 server ({{appUrl}}). Never ask which workspace — the connection decides it.
 
 Start here:
+- `/set-up-tekk` — tell Tekk about the product, propose goals, and get grilled on one.
 - `/sweep` — work the whole pending-proposal inbox in one pass.
 - `/blitz` — turn planned specs into parallel coding sessions.
 - `/triage` — reconcile the spec board with what actually merged.
