@@ -3,7 +3,7 @@ name: set-goal
 description: 'Set a goal in Tekk: read what is known about my product, propose one goal, grill me on it in rounds until nothing is open, and only then store it and take my yes. Use when I say "set a goal", say what I want to reach, ask what to go for next, or want to be grilled on a goal that is already proposed. Changing, moving or dropping a goal is change-goal; one feature or fix is grill-to-spec.'
 license: MIT
 compatibility: Needs a Tekk account and the Tekk MCP server (https://app.tekk.coach/api/mcp). Works without access to code.
-allowed-tools: mcp__tekk__get_workspace_overview mcp__plugin_tekk_tekk__get_workspace_overview mcp__tekk__list_goals mcp__plugin_tekk_tekk__list_goals mcp__tekk__get_goal mcp__plugin_tekk_tekk__get_goal mcp__tekk__propose_goal mcp__plugin_tekk_tekk__propose_goal mcp__tekk__change_goal mcp__plugin_tekk_tekk__change_goal mcp__tekk__agree_goal mcp__plugin_tekk_tekk__agree_goal mcp__tekk__break_down_goal mcp__plugin_tekk_tekk__break_down_goal mcp__tekk__list_documents mcp__plugin_tekk_tekk__list_documents mcp__tekk__get_document mcp__plugin_tekk_tekk__get_document mcp__tekk__search_documents mcp__plugin_tekk_tekk__search_documents mcp__tekk__save_document mcp__plugin_tekk_tekk__save_document
+allowed-tools: mcp__tekk__get_workspace_overview mcp__plugin_tekk_tekk__get_workspace_overview mcp__tekk__list_goals mcp__plugin_tekk_tekk__list_goals mcp__tekk__get_goal mcp__plugin_tekk_tekk__get_goal mcp__tekk__list_specs mcp__plugin_tekk_tekk__list_specs mcp__tekk__get_spec mcp__plugin_tekk_tekk__get_spec mcp__tekk__list_proposals mcp__plugin_tekk_tekk__list_proposals mcp__tekk__propose_goal mcp__plugin_tekk_tekk__propose_goal mcp__tekk__change_goal mcp__plugin_tekk_tekk__change_goal mcp__tekk__agree_goal mcp__plugin_tekk_tekk__agree_goal mcp__tekk__break_down_goal mcp__plugin_tekk_tekk__break_down_goal mcp__tekk__list_documents mcp__plugin_tekk_tekk__list_documents mcp__tekk__get_document mcp__plugin_tekk_tekk__get_document mcp__tekk__search_documents mcp__plugin_tekk_tekk__search_documents mcp__tekk__save_document mcp__plugin_tekk_tekk__save_document
 ---
 
 Help me decide what my product should reach next. Then store it as one goal that an agent can prove and I can judge.
@@ -27,11 +27,28 @@ Read `get_workspace_overview`, `list_goals` and `list_documents`. When the works
 - **A goal is in progress:** tell me in one line. We can still prepare the next one; it is stored and waits for its turn.
 - **Never propose a goal** that `list_goals` shows as dropped, unless I bring it up again.
 
+**When I asked what is next**, also read what was done so far, in this order. Read titles first, and open only what an idea would rest on; this is for the recommendation, not a report.
+
+1. **What was built:** the specs completed lately (`list_specs` with `status: "completed"`) and the ones in progress. `get_spec` reads one in full.
+2. **What the loops found:** the findings that wait for my decision (`list_proposals`). Several about the same thing count more than one alone.
+3. **Earlier goals:** the ones that are done, with the measure each named (`get_goal`), and the dropped ones with their reason.
+4. **Real use:** if this chat is connected to my product's analytics or error tracking, look at what bears on how it is used. If it isn't, say so in one line and don't guess at numbers.
+
 ## 2. Agree on one goal to talk about
 
 - **I said what I want:** say it back as one outcome in real use, in one sentence. If what I said is a feature, ask what someone could do once it is there.
-- **I asked what is next:** give me up to three ideas in the chat, one line each: what becomes true, and why now. Say which one you would take. I pick one. The others stay in the chat; don't store them.
+- **I asked what is next:** give me up to three ideas in the chat, one line each: what becomes true, why now, and **the evidence it rests on**: a finished spec, a finding, the measure of a goal that is done, a number from real use or a passage in a document, named so that I can look it up. An idea without evidence is marked as a guess. When nothing was built or found yet, say so and recommend from the documents alone. Say which one you would take. I pick one. The others stay in the chat; don't store them.
 - **I named a goal that is already proposed:** read it with `get_goal`. When it is marked `notGrilled`, what it says is a draft to question, not an answer. When it was grilled before, look at what changed in its documents since, ask only about that, and go on with step 4.
+
+A goal is not always something new to do. Consider all of these kinds, each still an outcome with a measure:
+
+- **A new ability:** "Friends plan a trip together without calling me."
+- **Speed:** "The board opens in under a second with 500 specs."
+- **Security:** "A stranger with a free account can't read another workspace's data."
+- **Reliability:** "A payment that fails halfway never charges anyone twice."
+- **Ready for strangers:** "Someone who has never talked to me signs up, connects a repository and pays."
+
+When the evidence points at speed, security, reliability or being ready for strangers, at least one of your ideas is of that kind. When nothing points there, say that in one line and don't invent one.
 
 Keep it small enough that I can try the result in about ten minutes and say what is off. If it is bigger, offer the first half that stands on its own.
 
@@ -65,6 +82,8 @@ Write 3 to 7. Each is something an agent that did not build it can do from outsi
 
 - **Good:** "A second person opens the shared link on a phone, without an account, and sees the same three days in the same order."
 - **Bad:** "Sharing works well." Two agents would test two things.
+
+For a speed, security or reliability goal, a check is a measurement or an attempt from outside, with the number or the result that is enough, and "today" is the same measurement taken now.
 
 Then look for the hole: imagine a lazy builder who passes every check while I would still say "this doesn't work". Sharpen the check, or add it to `mustNotHappen`.
 
