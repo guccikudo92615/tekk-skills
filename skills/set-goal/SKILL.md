@@ -24,7 +24,7 @@ Read `get_workspace_overview`, `list_goals` and `list_documents`. When the works
 
 - **The project has no documents:** stop here. Tell me to run "Set up Tekk" first, because a goal has to point at what is known about the product, and nothing is.
 - **Otherwise** read the documents tagged Vision and Status, the newest decisions, and what changed last. Follow the links to whatever bears on what I asked for. Whatever they answer is settled: use it, don't ask it.
-- **A goal is in progress:** tell me in one line. We can still prepare the next one; it is stored and waits for its turn.
+- **A goal is in progress:** tell me in one line what it is doing. If it waits for me or is marked `quiet`, say what `next_actions` asks and offer "Change goal", which also takes my answer to a finished result. We can still prepare the next one; it is stored and waits for its turn.
 - **Never propose a goal** that `list_goals` shows as dropped, unless I bring it up again.
 
 **When I asked what is next**, also read what was done so far, in this order. Read titles first, and open only what an idea would rest on; this is for the recommendation, not a report.
@@ -97,7 +97,7 @@ What I decided while we talked goes into the documents first, by the rules `list
 
 In the chat, short enough for a phone, one line per item: the title, when it is done, today, the measure, why now, the example, the checks, what only I can judge, what is not included, what must not happen, and the passages with their documents. Mark what you decided without me.
 
-Say what my yes means: this becomes the project's one goal in progress, and its text changes only by my word. Tekk then breaks it down into specs by itself, which uses credits, or you do it here when Tekk can't; nobody asks me again before the specs are on the board. **For now, a goal I agreed to can't be finished or dropped in Tekk**, and no agent starts building by itself.
+Say what my yes means: this becomes the project's one goal in progress, and its text changes only by my word. Tekk then breaks it down into specs by itself, which uses credits, or you do it here when Tekk can't; nobody asks me again before the specs are on the board. When everything is built, it waits for me to try it: only my "it works" finishes it, and what I say is off becomes the next round. I can drop it at any time. No agent starts building by itself.
 
 Then ask: **"Is this the goal? Say yes to agree to it now, or tell me to keep it for later."** If I change something, change it, show what changed, and ask again.
 
