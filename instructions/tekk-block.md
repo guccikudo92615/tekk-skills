@@ -6,7 +6,8 @@ connected to the **{{workspaceSlug}}** workspace through the `{{mcpServer}}` MCP
 server ({{appUrl}}). Never ask which workspace — the connection decides it.
 
 Start here:
-- `/set-up-tekk` — tell Tekk about the product and connect its repository.
+- `/set-up-tekk` — tell Tekk about the product, get to a goal and an agent that builds it; later,
+  go on from where things stand.
 - `/set-goal` — get grilled on what to reach next, then store it as a goal.
 - `/change-goal` — change, reorder or drop a goal.
 - `/sweep` — work the whole pending-proposal inbox in one pass.

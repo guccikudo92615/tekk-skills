@@ -103,13 +103,15 @@ Then ask: **"Is this the goal? Say yes to agree to it now, or tell me to keep it
 
 ## 5. Store it, and take my yes
 
-- **Store it once I said it is right**, with one `propose_goal`: every part above, `openQuestions` empty, the `documents` it rests on, and `answers`, which is each question you asked with my reply word for word. If an ordinary epic on the board already describes it, pass it as `epic`. A goal that was already proposed gets the same through `change_goal`, also with `answers`.
+- **Store it once I said it is right**, with one `propose_goal`: every part above, new checks as plain sentences without a number, `openQuestions` empty, the `documents` it rests on, and `answers`, which is each question you asked with my reply word for word. If an ordinary epic on the board already describes it, pass it as `epic`. A goal that was already proposed gets the same through `change_goal`, also with `answers`.
 - **Only a clear yes to agreeing counts.** "Looks fine, but" is not one, and neither is "keep it for later". After a clear yes, call `agree_goal` with my own words as `personSaid`, exactly as I wrote them.
 - **While another goal is in progress**, store this one and say that it waits. Don't ask me to agree to it yet, because Tekk refuses a second one.
 
 If Tekk refuses something, it says what is missing and what to ask. Ask me that; never fill the gap yourself to get it through.
 
 Close with one line on what is stored now. After my yes, say that Tekk is breaking the goal down and that the specs show up under it in some minutes. If `agree_goal` answers that Tekk couldn't start, tell me why and offer to do it here: read the documents and the code, then hand in one plan with `break_down_goal`.
+
+Nothing gets built until a coding agent asks Tekk for work. If I haven't set one up for this project, offer to do it now: it is the last part of "Set up Tekk", with who merges and the sentence for the agent.
 
 ## Limits
 
